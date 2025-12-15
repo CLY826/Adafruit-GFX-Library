@@ -95,6 +95,8 @@ class Adafruit_GFX : public Print {
       uint16_t *bitmap, uint8_t *mask, int16_t w, int16_t h),
     drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,
       uint16_t bg, uint8_t size),
+    // 绘制椭圆：x,y为中心坐标，rx为x轴半径，ry为y轴半径，color为颜色
+    drawEllipse(int16_t x, int16_t y, int16_t rx, int16_t ry, uint16_t color),
     setCursor(int16_t x, int16_t y),
     setTextColor(uint16_t c),
     setTextColor(uint16_t c, uint16_t bg),

@@ -849,6 +849,45 @@ void Adafruit_GFX::drawChar(int16_t x, int16_t y, unsigned char c,
     } // End classic vs custom font
 }
 
+void Adafruit_GFX::drawEllipse(int16_t x0, int16_t y0, int16_t rx, int16_t ry, uint16_t color) {
+  int16_t rx2 = rx * rx;
+  int16_t ry2 = ry * ry;
+  int16_t fx2 = 4 * rx2, fy2 = 4 * ry2;
+  int16_t x = 0, y = ry;
+  int16_t sigma = 2 * ry2 + rx2 * (1 - 2 * ry);
+
+  // 上半部分
+  while (ry2 * x <= rx2 * y) {
+    drawPixel(x0 + x, y0 + y, color);
+    drawPixel(x0 - x, y0 + y, color);
+    drawPixel(x0 + x, y0 - y, color);
+    drawPixel(x0 - x, y0 - y, color);
+    if (sigma >= 0) {
+      sigma += fx2 * (1 - y);
+      y--;
+    }
+    sigma += ry2 * ((4 * x) + 6);
+    x++;
+  }
+
+  // 下半部分
+  x = rx;
+  y = 0;
+  sigma = 2 * rx2 + ry2 * (1 - 2 * rx);
+  while (rx2 * y <= ry2 * x) {
+    drawPixel(x0 + x, y0 + y, color);
+    drawPixel(x0 - x, y0 + y, color);
+    drawPixel(x0 + x, y0 - y, color);
+    drawPixel(x0 - x, y0 - y, color);
+    if (sigma >= 0) {
+      sigma += fy2 * (1 - x);
+      x--;
+    }
+    sigma += rx2 * ((4 * y) + 6);
+    y++;
+  }
+}
+
 #if ARDUINO >= 100
 size_t Adafruit_GFX::write(uint8_t c) {
 #else
