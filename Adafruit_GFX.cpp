@@ -419,6 +419,20 @@ void Adafruit_GFX::drawTriangle(int16_t x0, int16_t y0,
     drawLine(x2, y2, x0, y0, color);
 }
 
+void Adafruit_GFX::drawQuadraticBezier(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color) {
+    int16_t px = x0;
+    int16_t py = y0;
+    for (int i = 1; i <= 32; i++) {
+        float t = i / 32.0f;
+        float u = 1.0f - t;
+        int16_t x = (int16_t)(u*u*x0 + 2*u*t*x1 + t*t*x2);
+        int16_t y = (int16_t)(u*u*y0 + 2*u*t*y1 + t*t*y2);
+        drawLine(px, py, x, y, color);
+        px = x;
+        py = y;
+    }
+}
+
 // Fill a triangle
 void Adafruit_GFX::fillTriangle(int16_t x0, int16_t y0,
         int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color) {
